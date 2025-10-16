@@ -17,6 +17,9 @@ gem "jbuilder"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
+gem "folio", "~> 6.5.0", github: "sinfin/folio", branch: "v7"
+gem "dragonfly_libvips", github: "sinfin/dragonfly_libvips", branch: "more_geometry"
+
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
 gem "solid_queue"
@@ -51,4 +54,46 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+end
+gem "premailer-rails"
+gem "rubyzip"
+gem "dotenv-rails"
+gem "rack-mini-profiler"
+gem "show_for"
+gem "sprockets", "~> 4.0"
+gem "omniauth"
+gem "omniauth-facebook"
+gem "omniauth-google-oauth2"
+gem "omniauth-twitter2"
+gem "omniauth-apple"
+gem "omniauth-rails_csrf_protection"
+gem "faker", require: false
+gem "view_component"
+gem "cells-rails", "~> 0.1.5"
+
+group :development do
+  gem "rubocop"
+  gem "rubocop-minitest"
+  gem "rubocop-performance"
+  gem "rubocop-rails"
+  gem "rubocop-rails_config"
+  gem "rubocop-rake"
+  gem "annotate"
+  gem "guard-rubocop"
+  gem "guard-slimlint"
+  gem "letter_opener"
+  gem "pry-rails"
+  gem "slack-notifier"
+  gem "better_errors"
+  gem "binding_of_caller"
+end
+
+group :development, :test do
+  gem "pry-byebug"
+end
+
+group :test do
+  gem "factory_bot"
+  gem "vcr"
+  gem "webmock"
 end

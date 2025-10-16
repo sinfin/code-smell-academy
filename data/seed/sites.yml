@@ -1,0 +1,17 @@
+- type: Folio::Site
+  title: code-smell-academy
+  slug: code-smell-academy
+  domain: code-smell-academy.localhost
+  locale: 'cs'
+  locales: ['cs']
+  email: 'info@code-smell-academy.localhost'
+  phone: '+420 123 456 789'
+  address: |
+    code-smell-academy 123
+    123 45 bar
+  copyright_info_source: © code-smell-academy {YEAR}
+  social_links:
+    facebook: 'https://www.facebook.com/code-smell-academy'
+    twitter: 'https://twitter.com/code-smell-academy'
+    linkedin: 'https://www.linkedin.com/company/code-smell-academy'
+  position: 1

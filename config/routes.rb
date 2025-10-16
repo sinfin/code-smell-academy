@@ -1,14 +1,41 @@
+# frozen_string_literal: true
+
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root to: "code_smell_academy/home#index"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "/400", to: "errors#page400", via: :all
+  get "/404", to: "errors#page404", via: :all
+  get "/422", to: "errors#page422", via: :all
+  get "/500", to: "errors#page500", via: :all
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  mount Folio::Engine => "/"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  devise_for :users, class_name: "Folio::User",
+                     module: "code_smell_academy/folio/users",
+                     omniauth_providers: Rails.application.config.folio_users_omniauth_providers
+
+  devise_scope :user do
+    get "/users/registrations/edit_password", to: "code_smell_academy/folio/users/registrations#edit_password"
+    patch "/users/registrations/update_password", to: "code_smell_academy/folio/users/registrations#update_password"
+    get "/users/invitation", to: "code_smell_academy/folio/users/invitations#show", as: nil
+    get "/users/auth/conflict", to: "code_smell_academy/folio/users/omniauth_callbacks#conflict"
+    get "/users/auth/resolve_conflict", to: "code_smell_academy/folio/users/omniauth_callbacks#resolve_conflict"
+    get "/users/auth/new_user", to: "code_smell_academy/folio/users/omniauth_callbacks#new_user"
+    post "/users/auth/create_user", to: "code_smell_academy/folio/users/omniauth_callbacks#create_user"
+  end
+
+  scope module: :code_smell_academy, as: :code_smell_academy do
+    resource :search, only: %i[show] do
+      get :autocomplete
+    end
+  end
+
+  scope module: :folio do
+    namespace :console do
+      namespace :code_smell_academy do
+      end
+    end
+  end
+
+  resources :pages, controller: "code_smell_academy/pages", only: [:show], path: ""
 end

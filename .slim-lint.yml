@@ -1,0 +1,10 @@
+linters:
+  RuboCop:
+    enabled: false
+
+  TagCase:
+    exclude:
+      - app/views/layouts/folio/mailer.html.slim
+
+  LineLength:
+    enabled: false
