@@ -1,0 +1,8 @@
+.c-ui-menu-toolbar-toolbar
+  = render(CodeSmellAcademy::Ui::MenuToolbar::HeaderSearchComponent.new)
+  = render(CodeSmellAcademy::Ui::MenuToolbar::ShoppingCartComponent.new)
+  = render(CodeSmellAcademy::Ui::UserAvatarComponent.new)
+
+  .c-ui-menu-toolbar-toolbar__selects-container
+    = render(CodeSmellAcademy::Ui::MiniSelectComponent.new(type: :language))
+    = render(CodeSmellAcademy::Ui::MiniSelectComponent.new(type: :currency))

@@ -1,0 +1,40 @@
+div[
+  class=bem_class_name
+  data=data
+  class="c-ui-mini-select--#{@type}"
+  class=(@toggle_select ? "c-ui-mini-select--toggle": nil)
+]
+  .c-ui-mini-select__selected-value[
+    data=stimulus_action(click: "selectedValueClick",
+                         "keydown.enter": "selectedValueClick")
+    tabindex="0"
+  ]
+    - if @icon
+      = code_smell_academy_ui_icon(@icon, height: 16)
+
+    - if selected_value_with_fallback
+      span.c-ui-mini-select__selected-value-text[
+        data=stimulus_target("selectedValueText")
+      ]
+        = selected_value_with_fallback[:label]
+
+    - if !@toggle_select
+      = code_smell_academy_ui_icon(:chevron_down,
+                      class_name: "c-ui-mini-select__chevron",
+                      height: 16)
+
+    // TODO: add tooltip
+
+  - if !options.nil? && !@toggle_select
+    ul.c-ui-mini-select__options
+      - options.each do |option|
+        li.c-ui-mini-select__option[
+          class=(option[:selected] ? "c-ui-mini-select__option--selected" : nil)
+          class=(option[:href] ? "c-ui-mini-select__option--href" : nil)
+          tabindex="0"
+        ]
+          a.c-ui-mini-select__option-a[
+            href=option[:href]
+            data=stimulus_option_a_data
+          ]
+            = option[:label]

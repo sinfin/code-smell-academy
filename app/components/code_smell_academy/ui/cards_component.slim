@@ -1,0 +1,5 @@
+.c-ui-cards class=@class_name data-card-count=@cards.size
+  .c-ui-cards__container.container-fluid
+    .c-ui-cards__flex
+      - @cards.each do |card|
+        = render(CodeSmellAcademy::Ui::CardComponent.new(**card))

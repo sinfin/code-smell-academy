@@ -1,0 +1,11 @@
+a.c-ui-author-medallion[
+  class="c-ui-author-medallion--size-#{@size}"
+  href=@href
+]
+  = code_smell_academy_ui_image(@cover,
+                   THUMB_SIZE[@size],
+                   class_name: 'c-ui-author-medallion__cover-wrap',
+                   round: true)
+
+  span.c-ui-author-medallion__name
+    = @name

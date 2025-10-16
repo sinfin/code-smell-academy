@@ -1,0 +1,15 @@
+- if message
+  .c-ui-header-message[
+    role="alert"
+    data=stimulus_controller('c-ui-header-message', values: { cookie: })
+  ]
+    .container-fluid
+      .c-ui-header-message__inner
+        .c-rich-text.c-rich-text--chomp
+          == message
+
+        button.c-ui-header-message__close[
+          type="button"
+          data=stimulus_action('close')
+        ]
+          = code_smell_academy_ui_icon(:close, height: 22)

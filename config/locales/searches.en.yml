@@ -1,0 +1,19 @@
+---
+en:
+  code_smell_academy:
+    searches:
+      autocomplete_component:
+        no_results: No results
+        more_results: :code_smell_academy.searches.show.contents_component.more_results
+
+      show_component:
+        title: Search
+        placeholder: Search term
+
+      show:
+        contents_component:
+          no_results: No results found. Make sure the term is spelled correctly, or try searching for other keywords.
+          no_query: Enter a search term into the field above to search.
+          more_results: See more
+          tabs/overview: Overview
+          tabs/Folio::Page: Pages

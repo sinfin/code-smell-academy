@@ -17,7 +17,9 @@ gem "jbuilder"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-gem "folio", "~> 6.5.0", github: "sinfin/folio", branch: "v7"
+# gem "folio", "~> 6.5.0", github: "sinfin/folio", branch: "v7"
+gem "folio", path: "../folio"
+
 gem "dragonfly_libvips", github: "sinfin/dragonfly_libvips", branch: "more_geometry"
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable

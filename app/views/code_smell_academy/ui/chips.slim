@@ -1,0 +1,11 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - %w[light dark].each do |theme|
+    .bg-body.p-f.mt-g.border.rounded data-bs-theme=theme
+      h2.mt-0 Chips - #{theme}
+
+      - @chips.each do |hash|
+        .my-f
+          = render(CodeSmellAcademy::Ui::ChipsComponent.new(**hash))

@@ -1,0 +1,82 @@
+*tag
+  - if render_image?
+    .c-ui-card__image-wrap
+      .c-ui-card__image-inner-wrap
+        = code_smell_academy_ui_image(@image,
+                         THUMB_SIZE[@size][@orientation][@image_padding],
+                         class_name: "c-ui-card__image c-ui-card__image--auto",
+                         hover_zoom: true,
+                         cover: true)
+
+        - if %i[xs s].exclude?(@size)
+          = code_smell_academy_ui_image(@image,
+                           THUMB_SIZE[:s][:vertical][@image_padding],
+                           class_name: "c-ui-card__image c-ui-card__image--forced-vertical",
+                           hover_zoom: true,
+                           cover: true)
+
+  - if render_content_box?
+    .c-ui-card__content-box
+      - if render_description?
+        .c-ui-card__description
+          - if @title.present? || @subtitle.present?
+            .c-ui-card__headline
+              - if @title.present?
+                *{ tag: @title_tag, class: "c-ui-card__title" }
+                  - if @href.present? && !render_button_or_links?
+                    a.c-ui-card__title-a[
+                      href=@href
+                      target=@target
+                      rel=@rel
+                      title=@link_title
+                    ]
+                      = cstypo @title
+                  - else
+                    = cstypo @title
+
+              - if @subtitle.present?
+                .c-ui-card__subtitle
+                  = cstypo @subtitle
+
+          - if render_content?
+            .c-ui-card__content.c-rich-text.c-rich-text--chomp
+              - if @html.present?
+                == cstypo @html
+
+              - if @text.present?
+                == cstypo simple_format(@text)
+
+      - if render_topics_or_date?
+        .c-ui-card__topics-and-date
+          - if @topics.present?
+            .c-ui-card__topics
+              = render(CodeSmellAcademy::Ui::TopicsComponent.new(topics: @topics,
+                                                      container_query: true,
+                                                      small: @size == :xs))
+
+          - if @date.present?
+            time.c-ui-card__date[
+              datetime=@date.iso8601
+            ]
+              = l(@date, format: :folio_short)
+
+      - if render_button_or_links?
+        .c-ui-card__button-wrap
+          - if @button_label.present? && @button_variant.present?
+            = code_smell_academy_ui_button(label: @button_label,
+                              variant: @button_variant,
+                              href: @href,
+                              target: @target,
+                              rel: @rel,
+                              title: @link_title,
+                              class_name: "c-ui-card__button")
+
+          - if @links.present?
+            - @links.each do |link_hash|
+              - if link_hash[:href].present?
+                a.c-ui-card__link[
+                  href=link_hash[:href]
+                  rel=link_hash[:rel]
+                  target=link_hash[:target]
+                ]
+                  = link_hash[:label]

@@ -1,0 +1,37 @@
+.c-ui-scroll-list[
+  data=data
+  class="c-ui-scroll-list--gap-#{@gap}"
+]
+  .c-ui-scroll-list__outer data=data_for_outer
+    .container-fluid.c-ui-scroll-list__container
+      ul.c-ui-scroll-list__ul[
+        class="gap-#{@mobile_gap} gap-lg-#{@gap}"
+        data=stimulus_target("ul")
+      ]
+        - if @components.present?
+          - @components.each do |component|
+            li.c-ui-scroll-list__li data=stimulus_target('li')
+              = render(component)
+        - elsif @html.present?
+          - @html.each do |html|
+            li.c-ui-scroll-list__li data=stimulus_target('li')
+              == html
+        - else
+          p.text-danger No components or html to render.
+
+  button[
+    type="button"
+    class="c-ui-scroll-list__control"
+    class="c-ui-scroll-list__control--prev"
+    class="c-ui-scroll-list__control--disabled"
+    data=stimulus_data(action: 'onPrevClick', target: 'controlPrev')
+  ]
+    = code_smell_academy_ui_icon(:chevron_left)
+
+  button[
+    type="button"
+    class="c-ui-scroll-list__control"
+    class="c-ui-scroll-list__control--next"
+    data=stimulus_data(action: 'onNextClick', target: 'controlNext')
+  ]
+    = code_smell_academy_ui_icon(:chevron_right)

@@ -1,0 +1,21 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - %w[light dark].each do |theme|
+    .bg-body.p-f.mt-f.border.rounded data-bs-theme=theme
+      h2.mt-0 Clipboard - #{theme}
+
+      h3 Default
+
+      = render(CodeSmellAcademy::Ui::ClipboardComponent.new(text: 'Hello world default'))
+
+      h3 Colored - text-danger
+
+      .text-danger
+        = render(CodeSmellAcademy::Ui::ClipboardComponent.new(text: 'Hello world danger'))
+
+      h3 With height: 24
+
+      = render(CodeSmellAcademy::Ui::ClipboardComponent.new(text: 'Hello world 24',
+                                                 height: 24))

@@ -7,10 +7,8 @@ GIT
       dragonfly (~> 1.4)
       ruby-vips (~> 2.0, >= 2.0.16)
 
-GIT
-  remote: https://github.com/sinfin/folio.git
-  revision: 59facfca2d4a66c0e9704e3f8ed92aaf3d278d4b
-  branch: v7
+PATH
+  remote: ../folio
   specs:
     folio (6.5.1)
       aasm
@@ -871,7 +869,7 @@ DEPENDENCIES
   dragonfly_libvips!
   factory_bot
   faker
-  folio (~> 6.5.0)!
+  folio!
   guard-rubocop
   guard-slimlint
   jbuilder

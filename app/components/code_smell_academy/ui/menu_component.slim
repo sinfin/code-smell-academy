@@ -1,0 +1,107 @@
+- if @menu
+  - cache [@menu.id, @menu.updated_at]
+    .c-ui-menu[
+      class="c-ui-menu--theme-#{@theme || 'light'}"
+      class="c-ui-menu--#{@menu.id}"
+      data=stimulus_controller("c-ui-menu", values: { \
+        id: @menu.id || 0, \
+        updated_at: @menu.updated_at.try(:to_i) || 0, \
+      })
+    ]
+      ul.c-ui-menu__ul
+        - @menu.menu_items.includes(:page).arrange.each do |menu_item, children|
+          li.c-ui-menu__li
+            *link_tag(menu_item, children)
+              span.c-ui-menu__span
+                = cstypo menu_item.to_label
+
+                - if children.present?
+                  = code_smell_academy_ui_icon(:chevron_down,
+                                  class_name: "c-ui-menu__arrow",
+                                  height: 16)
+
+            - if children.present?
+              ul.c-ui-menu__children-ul
+                - children.each do |child, _children|
+                  li.c-ui-menu__li
+                    *link_tag(child)
+                      span.c-ui-menu__span = cstypo child.to_label
+
+        li.c-ui-menu__li.c-ui-menu__li--more[
+          hidden=true
+          data=stimulus_target('moreLi')
+        ]
+          span.c-ui-menu__a
+            span.c-ui-menu__span
+              = t('.more', default: t('more'))
+
+              = code_smell_academy_ui_icon(:chevron_down,
+                              class_name: "c-ui-menu__arrow",
+                              height: 16)
+
+          ul.c-ui-menu__children-ul data=stimulus_target('moreUl')
+
+      span.c-ui-menu__mq.c-ui-menu__mq--desktop data=stimulus_target('mq')
+
+      / use javascript so that we can cache no matter the URL
+      javascript:
+        (() => {
+          const menu = document.querySelector(".c-ui-menu--#{@menu.id}")
+
+          const storedCollapsible = () => {
+            const item = window.localStorage.getItem("c-ui-menu--#{@menu.id || 0}")
+
+            if (item) {
+              const hash = JSON.parse(item)['#{@menu.updated_at.try(:to_i) || 0}']
+              const count = hash && hash[String(window.innerWidth)]
+
+              if (count) {
+                const ul = menu.querySelector('.c-ui-menu__ul')
+                const target = ul.children.length - 2
+
+                for (let i = 0; i < ul.children.length; i++) {
+                  if (i + count > target) {
+                    if (!ul.children[i].classList.contains('c-ui-menu__li--more')) {
+                      ul.children[i].classList.add('c-ui-menu__li--collapsed')
+                    }
+                  }
+                }
+
+                menu.querySelector('.c-ui-menu__li.c-ui-menu__li--more').hidden = false
+                menu.classList.add('c-ui-menu--bound')
+              }
+            }
+          }
+
+          storedCollapsible()
+
+          const markActiveLink = () => {
+            const links = menu.querySelectorAll(".c-ui-menu__a")
+            const href = window.location.href.replace(/\/$/, '')
+
+            let target = null
+
+            for (let i = 0; i < links.length; i++) {
+              const link = links[i]
+
+              if (link.href === href) {
+                target = link
+                break
+              }
+            }
+
+            if (target) {
+              target.classList.add('c-ui-menu__a--active')
+
+              if (target.closest) {
+                const ul = target.closest('.c-ui-menu__children-ul')
+
+                if (ul && ul.previousElementSibling && ul.previousElementSibling.classList.contains('c-ui-menu__a')) {
+                  ul.previousElementSibling.classList.add('c-ui-menu__a--active')
+                }
+              }
+            }
+          }
+
+          markActiveLink()
+        })()

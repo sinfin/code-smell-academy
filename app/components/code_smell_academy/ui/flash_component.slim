@@ -1,0 +1,6 @@
+.c-ui-flash
+  - if @flash.present?
+    - @flash.each do |type, message|
+      = render(CodeSmellAcademy::Ui::AlertComponent.new(variant: variant(type),
+                                             flash: true,
+                                             message:))

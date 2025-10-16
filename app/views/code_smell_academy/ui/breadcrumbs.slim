@@ -1,0 +1,11 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - %w[light dark].each do |theme|
+    .bg-body.p-f.mt-g.border.rounded data-bs-theme=theme
+      h2.mt-0 Breadcrumbs - #{theme}
+
+      = render(CodeSmellAcademy::Ui::BreadcrumbsComponent.new(breadcrumbs: @breadcrumbs_on_rails, single: true))
+      = render(CodeSmellAcademy::Ui::BreadcrumbsComponent.new(breadcrumbs: @breadcrumbs_on_rails))
+      = render(CodeSmellAcademy::Ui::BreadcrumbsComponent.new(breadcrumbs: @breadcrumbs_on_rails, share: true))

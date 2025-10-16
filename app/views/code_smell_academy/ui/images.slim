@@ -1,0 +1,29 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - if @image
+    h2 Images
+
+    - @variants.each_with_index do |variant, i|
+      - unless i.zero?
+        hr
+
+      - if variant[:kwargs]
+        p code_smell_academy_ui_image(@image, "#{variant[:size]}", #{variant[:kwargs]})
+        - if variant[:kwargs][:cover] || variant[:kwargs][:contain]
+          .bg-danger style="width: 100px; height: 100px; position: relative;"
+            = code_smell_academy_ui_image(@image, variant[:size], **variant[:kwargs])
+        - else
+          = code_smell_academy_ui_image(@image, variant[:size], **variant[:kwargs])
+      - else
+        p code_smell_academy_ui_image(@image, "#{variant[:size]}")
+        = code_smell_academy_ui_image(@image, variant[:size])
+
+    hr
+
+    p code_smell_academy_ui_image(nil, "100x100")
+    = code_smell_academy_ui_image(nil, "100x100")
+
+  - else
+    p Missing a Folio::File::Image tagged with "unsplash"

@@ -1,0 +1,23 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - %w[light dark].each do |theme|
+    .bg-body.p-f.mt-f.border.rounded data-bs-theme=theme
+      h2.mt-0 Alerts - #{theme}
+
+      = render(CodeSmellAcademy::Ui::FlashComponent.new(flash:))
+
+      .mt-f
+        = render(CodeSmellAcademy::Ui::ButtonsComponent.new(buttons: @buttons_model))
+
+      h3 Regular
+
+      - %i[info success warning danger loader].each do |variant|
+        - message = "#{variant.capitalize} #{@lorem_ipsum}"
+
+        = render(CodeSmellAcademy::Ui::AlertComponent.new(variant:, message:))
+
+        - message = "#{variant.capitalize} #{@lorem_ipsum[0..30]}"
+
+        = render(CodeSmellAcademy::Ui::AlertComponent.new(variant:, message:))

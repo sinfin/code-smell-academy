@@ -1,0 +1,81 @@
+- if @pagy && @pagy.try(:pages) && @pagy.pages > 1
+  .c-ui-pagy.fs-display-2xs class=@class_name
+    nav.c-ui-pagy__nav role="navigation" aria-label="pager"
+      ul.c-ui-pagy__pages
+        - if @pagy.prev
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--first"
+            class="c-ui-pagy__page--hide-on-mobile"
+          ]
+            == build_link(1, code_smell_academy_ui_icon(:arrow_left_from_line), aria: :last)
+
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--prev"
+          ]
+            == build_link(@pagy.prev,
+                          code_smell_academy_ui_icon(:arrow_left),
+                          aria: :previous)
+        - else
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--first"
+            class="c-ui-pagy__page--hide-on-mobile"
+            class="c-ui-pagy__page--disabled"
+          ]
+            span.c-ui-pagy__page-item
+              = code_smell_academy_ui_icon(:arrow_left_from_line)
+
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--prev"
+            class="c-ui-pagy__page--disabled"
+          ]
+            span.c-ui-pagy__page-item
+              = code_smell_academy_ui_icon(:arrow_left)
+
+        / list of page numbers
+        - series_as_hashes.each do |h|
+          li.c-ui-pagy__page class=h[:class_name]
+            - if h[:link]
+              == h[:link]
+            - else
+              span.c-ui-pagy__page-item
+                == h[:label]
+
+        - if @pagy.next
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--next"
+          ]
+            == build_link(@pagy.next,
+                          code_smell_academy_ui_icon(:arrow_right),
+                          aria: :next)
+
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--last"
+            class="c-ui-pagy__page--hide-on-mobile"
+          ]
+            == build_link(@pagy.last,
+                          code_smell_academy_ui_icon(:arrow_right_to_line),
+                          aria: :last)
+
+        - else
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--next"
+            class="c-ui-pagy__page--disabled"
+          ]
+            span.c-ui-pagy__page-item
+              = code_smell_academy_ui_icon(:arrow_right)
+
+          li.c-ui-pagy__page[
+            class="c-ui-pagy__page--with-ico"
+            class="c-ui-pagy__page--last"
+            class="c-ui-pagy__page--hide-on-mobile"
+            class="c-ui-pagy__page--disabled"
+          ]
+            span.c-ui-pagy__page-item
+              = code_smell_academy_ui_icon(:arrow_right_to_line)

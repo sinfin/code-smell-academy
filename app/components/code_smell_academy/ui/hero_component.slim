@@ -1,0 +1,74 @@
+div[
+  class=bem_class_name
+  style=atom_styles
+]
+  - if @breadcrumbs.present?
+    .c-ui-hero__breadcrumbs-wrap
+      = render(CodeSmellAcademy::Ui::BreadcrumbsComponent.new(breadcrumbs: @breadcrumbs))
+
+  - if @background_cover.present?
+    = code_smell_academy_ui_image @background_cover,
+                     THUMB_SIZES[:background],
+                     class_name: 'c-ui-hero__background-image',
+                     cover: true
+
+  .c-ui-hero__wrap
+    - if cover_images_data.present?
+      .c-ui-hero__cover-container[
+        class=(@image_size == :full_width ? nil : "container-fluid")
+      ]
+        .position-relative
+          - cover_images_data.each do |placement, size, class_name|
+            = code_smell_academy_ui_image(placement,
+                             size,
+                             class_name:,
+                             credits: @image_size != :small && @image_size != :author)
+
+    .container-fluid
+      .c-ui-hero__content
+        - if @title.present?
+          h1.c-ui-hero__title class=adaptive_font_size_class_name(@title)
+            - if @href
+              a.c-unlink href=(@href == true ? request.path : @href)
+                = cstypo @title
+            - else
+              = cstypo @title
+
+        - if @subtitle.present? || @strong_subtitle.present?
+          .c-ui-hero__subtitles
+            - if @strong_subtitle.present?
+              .c-ui-hero__subtitle.fw-semibold
+                = cstypo @strong_subtitle
+
+            - if @subtitle.present?
+              .c-ui-hero__subtitle
+                = cstypo @subtitle
+
+        - if @perex.present?
+          .c-ui-hero__text.fs-text-l
+            p.mb-0 = cstypo @perex
+
+        - if @date.present? || @authors.present?
+          .c-ui-hero__article-meta.fs-text-s
+            - if @date.present?
+              .c-ui-hero__article-meta-date
+                = l(@date, format: :folio_short)
+
+            - if @authors.present?
+              - @authors.each do |author|
+                = render(CodeSmellAcademy::Ui::AuthorMedallionComponent.new(**author))
+
+        - if @links.present?
+          ul.c-ui-hero__links
+            - @links.each do |link|
+              li.c-ui-hero__links-li
+                a.c-ui-hero__links-a[
+                  href=link[:href]
+                  target="_blank"
+                ]
+                  = link[:label]
+
+        - if @topics.present?
+          .mt-d
+            = render(CodeSmellAcademy::Ui::TopicsComponent.new(topics: @topics,
+                                                    centered: true))

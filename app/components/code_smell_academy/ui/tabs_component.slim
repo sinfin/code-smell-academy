@@ -1,0 +1,15 @@
+.c-ui-tabs
+  .c-ui-tabs__inner
+    ul.c-ui-tabs__ul
+      - @tabs.each do |tab|
+        li.c-ui-tabs__li
+          a.c-ui-tabs__a[
+            href=tab[:href]
+            class=(tab[:active] ? "c-ui-tabs__a--active" : nil)
+            class=(tab[:disabled] ? "c-ui-tabs__a--disabled" : nil)
+          ]
+            = tab[:label]
+
+            - if tab[:count]
+              span.c-ui-tabs__count
+                = tab[:count]

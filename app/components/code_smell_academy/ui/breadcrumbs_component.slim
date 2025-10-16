@@ -1,0 +1,32 @@
+div[
+  class=bem_class_name
+  class="fs-text-xs"
+]
+  .container-fluid
+    .c-ui-breadcrumbs__container
+      - if single?
+        a.c-ui-breadcrumbs__link[
+          href=breadcrumb.path
+          class="c-with-icon"
+        ]
+          = code_smell_academy_ui_icon(:chevron_left,
+                          height: 16,
+                          class_name: "c-ui-breadcrumbs__icon")
+
+          span = cstypo breadcrumb.name
+
+      - else
+        - breadcrumbs_ary.each do |breadcrumb|
+          a.c-ui-breadcrumbs__link[
+            href=breadcrumb.path
+            class="c-with-icon"
+          ]
+            = code_smell_academy_ui_icon(:chevron_right,
+                            height: 16,
+                            class_name: "c-ui-breadcrumbs__icon")
+
+            span = cstypo breadcrumb.name
+
+      - if @share
+        .c-ui-breadcrumbs__share
+          == render(CodeSmellAcademy::Ui::ShareComponent.new(mobile_collapsible: true))

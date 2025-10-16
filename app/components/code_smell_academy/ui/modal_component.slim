@@ -1,0 +1,31 @@
+.modal.c-ui-modal[
+  role="dialog"
+  tabindex="-1"
+  class=@class_name
+  data=stimulus_merge_data(stimulus_modal, @data)
+]
+  .modal-dialog[
+    role="document"
+    class="c-ui-modal__dialog"
+    class=(@size ? "modal-#{@size}" : nil)
+  ]
+    .modal-content.c-ui-modal__content
+      - if header?
+        .modal-header.c-ui-modal__header
+          = header
+          = close_button
+      - elsif @title.present?
+        .modal-header.c-ui-modal__header
+          .modal-title.c-ui-modal__title = @title
+          = close_button
+
+      .modal-body.c-ui-modal__body
+        = content
+        = close_button if !header? && @title.blank?
+
+      - if footer?
+        .modal-footer.c-ui-modal__footer
+          = footer
+      - elsif @buttons_model
+        .modal-footer.c-ui-modal__footer
+          = code_smell_academy_ui_buttons(buttons: @buttons_model)

@@ -1,0 +1,56 @@
+---
+cs:
+  code_smell_academy:
+    ui:
+      disclaimer:
+        text: Odesláním souhlasíte se %{link}.
+        link: zásadami ochrany osobních údajů
+      footer_component:
+        newsletter: Přihlášení k newsletteru
+        contact: Kontakt
+        follow_us: Sledujte nás
+        facebook: Facebook
+        linktree: Linktree
+        instagram: Instagram
+        linkedin: LinkedIn
+        tiktok: TikTok
+        twitter: x.com
+        youtube: Youtube
+      share_component:
+        title: 'Sdílejte:'
+        facebook: Sdílejte na Facebooku
+        messenger: Sdílejte na Messengeru
+        twitter: Sdílejte na X
+        email: Sdílejte mailem
+        clipboard: Kopírovat odkaz
+      menu_toolbar:
+        header_search_component:
+          placeholder: Hledaný výraz
+          autocomplete_none: Žádné výsledky
+        dropdown_component:
+          user_menu/sign_up: Registrovat
+          user_menu/sign_in: Přihlásit
+          user_menu/sign_out: Odhlásit
+          user_menu/title: Přihlášení
+          eshop_menu/title: Obchod
+      mini_select_component:
+        language/verbose/cs: Čeština
+        language/verbose/en: English
+        language/default/cs: CZ
+        language/default/en: EN
+        currency/verbose/czk: Kč
+        currency/verbose/eur: EUR
+        currency/verbose/usd: USD
+        currency/default/czk: Kč
+        currency/default/eur: "€"
+        currency/default/usd: "$"
+      image_component:
+        credits: Foto
+      topics_component:
+        collapse: Sbalit
+        expand: Rozbalit
+      record_bar_component:
+        edit_desktop: Upravit stránku
+        edit_mobile: Upravit
+        broken_content_desktop: Stránka obsahuje chybný blok
+        broken_content_mobile: Chybný blok

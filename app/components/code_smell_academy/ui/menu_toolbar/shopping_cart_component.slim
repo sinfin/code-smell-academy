@@ -1,0 +1,12 @@
+.c-ui-menu-toolbar-shopping-cart data=data
+  a.c-ui-menu-toolbar-shopping-cart__a[
+    href="#"
+    data=stimulus_action(click: :clicked, "keydown.enter": :clicked, "keydown.esc": :clicked)
+  ]
+    = code_smell_academy_ui_icon(:shopping_cart,
+                    height: 32,
+                    class_name: "c-ui-menu-toolbar-shopping-cart__icon")
+
+    = render(CodeSmellAcademy::Ui::MenuToolbar::ShoppedItemsCountComponent.new(class_name: "c-ui-menu-toolbar-shopped-items-count--shopping-cart"))
+
+  span.c-ui-menu-toolbar-shopping-cart__mq.c-ui-menu-toolbar-shopping-cart__mq--desktop data=stimulus_target('mq')

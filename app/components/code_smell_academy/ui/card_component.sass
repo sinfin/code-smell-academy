@@ -1,0 +1,317 @@
+.c-ui-card
+  $c-ui-card-horizontal-breakpoint-from: breakpoint-min(sm, $grid-breakpoints)
+  $c-ui-card-horizontal-breakpoint-to: breakpoint-max(sm, $grid-breakpoints)
+
+  = c-ui-card-horizontal
+    @container (min-width: #{$c-ui-card-horizontal-breakpoint-from})
+      @content
+
+  = c-ui-card-forced-vertical
+    @container (max-width: #{$c-ui-card-horizontal-breakpoint-to})
+      @content
+
+  --c-ui-card-background-color: #{$shade-100}
+  --c-ui-card-border-radius: #{map-get($spacers, c)}
+  --c-ui-card-border: 1px solid #{$transparent-b200}
+  --c-ui-card-content-box-flex-shrink: 0
+  --c-ui-card-content-box-gap: #{map-get($spacers, d)}
+  --c-ui-card-content-box-padding: #{map-get($spacers, g)}
+  --c-ui-card-content-font-size: #{$ui-typo-text-s-font-size}
+  --c-ui-card-content-line-clamp: 5
+  --c-ui-card-content-line-height: #{$ui-typo-text-s-line-height}
+  --c-ui-card-description-gap: #{map-get($spacers, b)}
+  --c-ui-card-flex-direction: column
+  --c-ui-card-flex: 0 0 370px
+  --c-ui-card-image-inner-wrap-min-height: auto
+  --c-ui-card-image-inner-wrap-height: 200px
+  --c-ui-card-image-wrap-border-radius: #{map-get($spacers, b)}
+  --c-ui-card-image-wrap-padding: 0
+  --c-ui-card-image-wrap-width: 100%
+  --c-ui-card-title-font-size: #{$ui-typo-display-xs-font-size}
+  --c-ui-card-title-letter-spacing: #{$ui-typo-display-xs-letter-spacing}
+  --c-ui-card-title-line-clamp: 5
+  --c-ui-card-title-line-height: #{$ui-typo-display-xs-line-height}
+
+  background: var(--c-ui-card-background-color)
+  border-radius: var(--c-ui-card-border-radius)
+  display: flex
+  flex-direction: var(--c-ui-card-flex-direction)
+  flex: var(--c-ui-card-flex)
+  position: relative
+  max-width: 100%
+  min-width: px-to-rem(320px) - $grid-gutter-width
+
+  &::after
+    content: ''
+    position: absolute
+    inset: 0
+    z-index: 2
+    pointer-events: none
+    border-radius: var(--c-ui-card-border-radius)
+    border: var(--c-ui-card-border)
+
+  &--border-false
+    --c-ui-card-border: 0
+
+  &--box-false
+    --c-ui-card-background-color: transparent
+    --c-ui-card-border: 0
+
+  &--transparent-true
+    --c-ui-card-background-color: transparent
+
+  &__image-wrap
+    border-radius: var(--c-ui-card-image-wrap-border-radius)
+    flex: 0 0 auto
+    overflow: hidden
+    padding: var(--c-ui-card-image-wrap-padding)
+    position: relative
+    width: var(--c-ui-card-image-wrap-width)
+    z-index: 3
+    align-self: stretch
+    display: flex
+    flex-direction: column
+    align-items: stretch
+    justify-content: stretch
+
+  &__image-inner-wrap
+    border-radius: var(--c-ui-card-image-wrap-border-radius)
+    position: relative
+    overflow: hidden
+    flex: 1 0 auto
+    height: var(--c-ui-card-image-inner-wrap-height)
+    min-height: var(--c-ui-card-image-inner-wrap-min-height)
+
+  &--image-padding-false
+    --c-ui-card-image-wrap-border-radius: var(--c-ui-card-border-radius) var(--c-ui-card-border-radius) 0 0
+
+  &__title
+    font-size: var(--c-ui-card-title-font-size)
+    font-weight: $font-weight-bold
+    letter-spacing: var(--c-ui-card-title-letter-spacing)
+    line-height: var(--c-ui-card-title-line-height)
+    margin: 0
+
+  &__title,
+  &__subtitle
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: var(--c-ui-card-title-line-clamp)
+    display: -webkit-box
+    overflow: hidden
+    text-overflow: ellipsis
+
+  &__title-a
+    &, &:hover, &:focus
+      color: inherit
+      text-decoration: none
+
+  &__title-a,
+  &__button
+    &::after
+      border-radius: var(--c-ui-card-border-radius)
+      content: ''
+      display: block
+      inset: 0
+      position: absolute
+      z-index: 4
+
+  &__button-wrap
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: map-get($spacers, c)
+
+  &__link
+    +font-size-text-xs
+    font-weight: $font-weight-semibold
+    color: $shade-600
+    text-decoration: none
+    z-index: 5
+    position: relative
+
+    &:hover
+      text-decoration: underline
+
+  &__content
+    font-size: var(--c-ui-card-content-font-size)
+    line-height: var(--c-ui-card-content-line-height)
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: var(--c-ui-card-content-line-clamp)
+    display: -webkit-box
+    overflow: hidden
+    text-overflow: ellipsis
+
+  &__description
+    align-items: stretch
+    display: flex
+    flex-direction: column
+    flex: 0 0 auto
+    gap: var(--c-ui-card-description-gap)
+
+  &__content-box
+    align-items: stretch
+    display: flex
+    flex-direction: column
+    flex: 1 var(--c-ui-card-content-box-flex-shrink) auto
+    gap: var(--c-ui-card-content-box-gap)
+    padding: var(--c-ui-card-content-box-padding)
+
+  &__image--auto:not(:last-child)
+    +c-ui-card-forced-vertical
+      display: none !important
+
+  &__image--forced-vertical
+    +c-ui-card-horizontal
+      display: none !important
+
+  &__topics-and-date a,
+  &__content a
+    position: relative
+    z-index: 5
+
+  &__subtitle
+    +font-size-text-xs
+    font-weight: $font-weight-medium
+
+  &__topics-and-date
+    +font-size-text-xs
+    color: $shade-400
+    display: flex
+    align-items: center
+    gap: map-get($spacers, b)
+
+  &__topics
+    flex: 0 1 auto
+
+  &__date
+    white-space: nowrap
+    flex: 0 0 auto
+
+  &--image-padding-true
+    --c-ui-card-image-wrap-padding: var(--c-ui-card-content-box-padding) var(--c-ui-card-content-box-padding) 0 var(--c-ui-card-content-box-padding)
+
+  &--size-s
+    --c-ui-card-title-line-clamp: 2
+
+    @container (min-width: #{breakpoint-min(lg, $grid-breakpoints)})
+      &.c-ui-card--size-s
+        --c-ui-card-image-inner-wrap-height: 240px
+
+        &.c-ui-card--image-padding-true
+          --c-ui-card-image-inner-wrap-height: 208px
+
+  &--size-m
+    --c-ui-card-flex: 0 0 100%
+
+    @container (min-width: #{breakpoint-min(md, $grid-breakpoints)})
+      --c-ui-card-image-inner-wrap-height: 270px
+      --c-ui-card-title-font-size: #{$ui-typo-display-s-font-size}
+      --c-ui-card-title-letter-spacing: #{$ui-typo-display-s-letter-spacing}
+      --c-ui-card-title-line-height: #{$ui-typo-display-s-line-height}
+
+      &.c-ui-card--image-padding-true
+        --c-ui-card-image-inner-wrap-height: 238px
+
+  &--size-l
+    --c-ui-card-title-font-size: #{$ui-typo-display-s-font-size}
+    --c-ui-card-title-letter-spacing: #{$ui-typo-display-s-letter-spacing}
+    --c-ui-card-title-line-height: #{$ui-typo-display-s-line-height}
+
+    @container (min-width: #{breakpoint-min(lg, $grid-breakpoints)})
+      --c-ui-card-content-box-gap: #{map-get($spacers, f)}
+      --c-ui-card-content-box-padding: #{map-get($spacers, k)}
+      --c-ui-card-content-font-size: #{$ui-typo-text-l-font-size}
+      --c-ui-card-content-line-height: #{$ui-typo-text-l-line-height}
+      --c-ui-card-title-font-size: #{$ui-typo-display-m-font-size}
+      --c-ui-card-title-letter-spacing: #{$ui-typo-display-m-letter-spacing}
+      --c-ui-card-title-line-height: #{$ui-typo-display-m-line-height}
+
+  &--orientation-horizontal
+    --c-ui-card-content-box-flex-shrink: 1
+
+    +c-ui-card-horizontal
+      --c-ui-card-flex: 0 0 100%
+      --c-ui-card-flex-direction: row
+      --c-ui-card-image-wrap-width: 200px
+      --c-ui-card-image-inner-wrap-height: 100%
+
+      &.c-ui-card--image-padding-true
+        --c-ui-card-image-inner-wrap-height: 200px
+        padding-left: var(--c-ui-card-content-box-padding)
+
+      &.c-ui-card--image-padding-false
+        --c-ui-card-image-inner-wrap-min-height: 264px
+        --c-ui-card-image-wrap-border-radius: var(--c-ui-card-border-radius) 0 0 var(--c-ui-card-border-radius)
+        --c-ui-card-image-wrap-width: 240px
+
+        @container (min-width: #{breakpoint-min(lg, $grid-breakpoints)})
+          &.c-ui-card--size-l
+            --c-ui-card-image-inner-wrap-min-height: 380px
+            --c-ui-card-image-wrap-width: 400px
+
+      &.c-ui-card--image-padding-true .c-ui-card__image-wrap
+        padding-left: 0
+        padding-right: 0
+        padding-bottom: var(--c-ui-card-content-box-padding)
+
+      .c-ui-card__image-wrap
+        align-self: stretch
+
+  @container (min-width: #{breakpoint-min(md, $grid-breakpoints)})
+    &--orientation-vertical
+      &.c-ui-card--size-s,
+      &.c-ui-card--size-m
+        --c-ui-card-flex: 0 0 calc(50% - 0.5 * var(--c-ui-cards-gap))
+
+  @container (min-width: #{breakpoint-min(lg, $grid-breakpoints)})
+    &--orientation-vertical
+      &.c-ui-card--size-s
+        --c-ui-card-flex: 0 0 calc(33.3333% - var(--c-ui-cards-gap))
+
+        .e-ui-cards[data-card-count="2"] &
+          --e-ui-card-flex: 0 0 calc(50% - 0.5 * var(--e-ui-cards-gap))
+
+  @container (min-width: #{breakpoint-min(xl, $grid-breakpoints)})
+    &--orientation-vertical
+      --c-ui-card-flex: 0 0 calc(50% - 0.5 * var(--c-ui-cards-gap))
+
+      &.c-ui-card--size-m
+        --c-ui-card-flex: 0 0 calc(33.3333% - var(--c-ui-cards-gap))
+
+        .e-ui-cards[data-card-count="2"] &
+          --e-ui-card-flex: 0 0 calc(50% - 0.5 * var(--e-ui-cards-gap))
+
+    &--orientation-horizontal
+      --c-ui-card-flex: 0 0 calc(50% - 0.5 * var(--c-ui-cards-gap))
+
+      &.c-ui-card--size-l
+        --c-ui-card-flex: 0 0 100%
+
+  +media-breakpoint-down(xs)
+    --c-ui-card-flex: 0 0 100%
+
+  // size-xs is very specific, keep at the botom so that it overrides the default horizontal/image padding styles
+  &--size-xs.c-ui-card--orientation-horizontal
+    --c-ui-card-image-wrap-border-radius: #{map-get($spacers, a)}
+    --c-ui-card-flex: 0 0 100%
+    --c-ui-card-flex-direction: row
+    --c-ui-card-content-box-padding: #{map-get($spacers, d)}
+    --c-ui-card-image-wrap-padding: var(--c-ui-card-content-box-padding) 0 var(--c-ui-card-content-box-padding) var(--c-ui-card-content-box-padding)
+
+    .c-ui-card__image-wrap
+      width: 80px
+      min-height: 80px
+      box-sizing: content-box
+
+    .c-ui-card__image-inner-wrap
+      height: 80px
+      min-height: 80px
+      width: 80px
+      flex: 0 0 80px
+
+    &.c-ui-card--box-false
+      --c-ui-card-content-box-padding: 0
+      gap: map-get($spacers, d)
+
+    @container (min-width: #{breakpoint-min(md, $grid-breakpoints)})
+      --c-ui-card-flex: 0 0 calc(50% - 0.5 * var(--c-ui-cards-gap))

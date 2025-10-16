@@ -1,0 +1,41 @@
+div class=bem_class_name
+  - if @collapsible
+    input[
+      hidden=true
+      class="c-ui-topics__toggle-input"
+      id="c-ui-topics__toggle-input"
+      type="checkbox"
+      checked=true
+    ]
+
+  ul.c-ui-topics__ul
+    - @topics.each_with_index do |topic, i|
+      li.c-ui-topics__li[
+        class=(i + 1 > MAX_ITEMS_UNCOLLAPSED_MOBILE ? 'c-ui-topics__li--collapsible-mobile' : nil)
+        class=(i + 1 > MAX_ITEMS_UNCOLLAPSED_DESKTOP ? 'c-ui-topics__li--collapsible-desktop' : nil)
+      ]
+        a.c-ui-topics__a[
+          href=topic[:href]
+          class=(topic[:active] ? 'c-ui-topics__a--active' : nil)
+          title=topic[:label]
+        ]
+          span.c-ui-topics__label
+            = topic[:label]
+
+          - if topic[:active] && topic[:close] != false
+            = code_smell_academy_ui_icon(:close,
+                            height: 20,
+                            class_name: "c-ui-topics__close")
+
+    - if @collapsible
+      li.c-ui-topics__li.c-ui-topics__li--toggle
+        label.c-ui-topics__toggle.fs-text-s.fw-semibold[
+          for="c-ui-topics__toggle-input"
+        ]
+          span.c-ui-topics__toggle-expand
+            = t('.expand')
+            = code_smell_academy_ui_icon(:chevron_down, height: 20)
+
+          span.c-ui-topics__toggle-collapse
+            = t('.collapse')
+            = code_smell_academy_ui_icon(:chevron_up, height: 20)

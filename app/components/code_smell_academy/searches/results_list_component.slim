@@ -1,0 +1,15 @@
+.c-searches-results-list
+  - @data[:records].each do |record|
+    a.c-searches-results-list__result href=url_for(record)
+      - if cover_placement = record.try(:cover_placement)
+        .c-searches-results-list__cover
+          = code_smell_academy_ui_image(cover_placement, THUMB_SIZE)
+
+      .c-searches-results-list__text
+        h3.c-searches-results-list__title.m-0
+          = record.to_label
+
+        p.c-searches-results-list__perex.mt-2.mb-0
+          = record.try(:perex) || record.try(:description)
+
+        p.small.c-searches-results-list__url.my-2 = url_for(record)

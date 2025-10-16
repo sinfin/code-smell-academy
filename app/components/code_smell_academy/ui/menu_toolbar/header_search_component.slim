@@ -1,0 +1,21 @@
+.c-ui-menu-toolbar-header-search data=data
+  a.c-ui-menu-toolbar-header-search__a[
+    href=controller.main_app.code_smell_academy_search_path
+    data=stimulus_action("aClick")
+  ]
+    = code_smell_academy_ui_icon(:search, height: 32)
+
+  = form do |f|
+    = query_input(f)
+
+    .c-ui-menu-toolbar-header-search__autocomplete
+      .c-ui-menu-toolbar-header-search__autocomplete-results[
+        data=stimulus_target("autocompleteResults")
+      ]
+      span.folio-loader.c-ui-menu-toolbar-header-search__loader
+
+  .c-ui-menu-toolbar-header-search__overlay[
+    data=stimulus_action(click: "overlayClick")
+  ]
+
+  span.c-ui-menu-toolbar-header-search__mq data=stimulus_target("mq")

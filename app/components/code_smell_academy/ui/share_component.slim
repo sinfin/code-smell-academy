@@ -1,0 +1,26 @@
+div[
+  class=bem_class_name
+]
+  .c-ui-share__inner
+    - if @mobile_collapsible
+      = code_smell_academy_ui_icon(:share_2,
+                      height: 22,
+                      class_name: 'dropdown-toggle c-ui-share__toggle')
+
+    .c-ui-share__items
+      span.c-ui-share__title.small.fw-bold = t('.title')
+
+      - share_links.each do |link|
+        a.c-ui-share__item[
+          title=link[:title]
+          href=link[:url]
+          target=link[:target]
+          class="c-ui-share__item--#{link[:icon]}"
+        ]
+          = code_smell_academy_ui_icon(link[:icon],
+                          height: 22,
+                          class_name: 'c-ui-share__icon')
+
+      .c-ui-share__item
+        = render(CodeSmellAcademy::Ui::ClipboardComponent.new(text: url_with_fallback,
+                                                   height: 22))

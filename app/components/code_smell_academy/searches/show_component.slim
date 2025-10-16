@@ -1,0 +1,20 @@
+.c-searches-show data=data
+  .container-fluid
+    = form do |f|
+      h1.c-searches-show__title
+        a.c-unlink href=controller.main_app.code_smell_academy_search_path
+          = "#{t('.title')}: "
+
+      .c-searches-show__input-and-submit
+        = query_input(f)
+
+        button.c-searches-show__submit type="submit"
+          = code_smell_academy_ui_icon(:search,
+                          class_name: 'c-searches-show__submit-ico',
+                          height: 32)
+
+    .c-searches-show__inner
+      .c-searches-show__contents-wrap data=stimulus_target('contentsWrap')
+        = render(CodeSmellAcademy::Searches::Show::ContentsComponent.new(search: @search))
+
+      span.folio-loader.folio-loader--transparent.c-searches-show__loader

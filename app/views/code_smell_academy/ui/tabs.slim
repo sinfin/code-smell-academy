@@ -1,0 +1,9 @@
+.container-fluid
+  h1
+    a.c-unlink href=code_smell_academy_ui_path UI kit
+
+  - %w[light dark].each do |theme|
+    .bg-body.p-f.mt-f.border.rounded data-bs-theme=theme
+      h2.mt-0 Tabs - #{theme}
+
+      = code_smell_academy_ui_tabs(tabs: @tabs)

@@ -1,0 +1,18 @@
+.c-ui-documents[
+  class=size_class
+]
+  - if @title.present?
+    h3 = cstypo(@title)
+
+  - if @document_placements.present?
+    ul.c-ui-documents__ul
+      - @document_placements.each do |placement|
+        li.c-ui-documents__li
+          a.c-ui-documents__a.c-with-icon[
+            href=href(placement)
+            target="_blank"
+          ]
+            = document_icon
+
+            span
+              = label(placement)

@@ -24,7 +24,9 @@ Rails.application.routes.draw do
     post "/users/auth/create_user", to: "code_smell_academy/folio/users/omniauth_callbacks#create_user"
   end
 
-  scope module: :code_smell_academy, as: :code_smell_academy do
+  draw "code_smell_academy/ui"
+
+scope module: :code_smell_academy, as: :code_smell_academy do
     resource :search, only: %i[show] do
       get :autocomplete
     end

@@ -4,6 +4,3 @@
 
 //= link application.js
 //= link application.css
-
-//= link code_smell_academy/mailer.css
-//= link code_smell_academy/mailer_extras.css
