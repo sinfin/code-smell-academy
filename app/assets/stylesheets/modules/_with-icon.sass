@@ -1,0 +1,32 @@
+.c-with-icon
+  display: inline-flex
+  align-items: center
+
+  .c-ui-icon
+    margin-right: 7px
+
+  &--reversed
+    .c-ui-icon
+      margin-right: 0
+      margin-left: 7px
+
+a.c-with-icon
+  text-decoration: none
+
+  .c-ui-icon, span
+    text-decoration: none
+
+  &:hover, &:focus
+    &, .c-ui-icon
+      text-decoration: none
+
+    span
+      text-decoration: underline
+
+  &--underlined
+    span:not(.c-ui-icon)
+      text-decoration: underline
+
+    &:hover, &:focus
+      span:not(.c-ui-icon)
+        text-decoration: none

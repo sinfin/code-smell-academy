@@ -1,0 +1,28 @@
+.container-fluid
+  max-width: $container-fluid-max-width
+  padding: 0 map-get($spacers, k)
+
+  & &:not(.container-fluid--forced-padding)
+    padding-left: 0
+    padding-right: 0
+    max-width: 100%
+
+  +media-breakpoint-down(xl)
+    padding: 0 map-get($spacers, i)
+
+  +media-breakpoint-down(sm)
+    &:not(.container-fluid--with-narrow)
+      padding: 0 map-get($spacers, d)
+
+    &--with-narrow
+      padding: 0
+
+.container-narrow
+  max-width: $container-narrow-max-width
+  margin: 0 auto
+
+  +media-breakpoint-down(xl)
+    padding: 0 map-get($spacers, i)
+
+  +media-breakpoint-down(sm)
+    padding: 0 map-get($spacers, d)
