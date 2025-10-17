@@ -26,11 +26,11 @@ Rails.application.routes.draw do
 
   draw "code_smell_academy/ui"
 
-scope module: :code_smell_academy, as: :code_smell_academy do
-    resource :search, only: %i[show] do
-      get :autocomplete
+  scope module: :code_smell_academy, as: :code_smell_academy do
+      resource :search, only: %i[show] do
+        get :autocomplete
+      end
     end
-  end
 
   scope module: :folio do
     namespace :console do
