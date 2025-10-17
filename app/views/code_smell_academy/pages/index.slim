@@ -3,8 +3,7 @@
 
   = render(CodeSmellAcademy::Pages::FilterComponent.new)
 
-  ul
-    - @pages.each do |page|
-      li
-        a href=url_for(page)
-          = page.title
+  = render(PageListComponent.new(pages: @pages))
+
+
+

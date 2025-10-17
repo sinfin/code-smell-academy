@@ -1,0 +1,9 @@
+.page-list
+  ul.page-list__ul
+    - @pages.each_with_index do |page, i|
+      - if i.zero?
+        h1 Page list
+
+      li.page-list__ul__li class=(i.zero? ? ".page-list__first" : nil)
+        a.page-list__ul__li-a href=url_for(page)
+          = page.title
