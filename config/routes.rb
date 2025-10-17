@@ -39,5 +39,6 @@ scope module: :code_smell_academy, as: :code_smell_academy do
     end
   end
 
+  get "/pages", to: "code_smell_academy/pages#index", as: :pages
   resources :pages, controller: "code_smell_academy/pages", only: [:show], path: ""
 end

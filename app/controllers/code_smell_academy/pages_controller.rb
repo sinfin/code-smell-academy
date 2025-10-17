@@ -2,4 +2,10 @@
 
 class CodeSmellAcademy::PagesController < ApplicationController
   include Folio::PagesControllerBase
+
+  skip_before_action :find_page, only: %i[index]
+
+  def index
+    @pages = Folio::Page.published.ordered
+  end
 end

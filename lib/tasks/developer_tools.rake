@@ -177,4 +177,21 @@ namespace :developer_tools do
       end
     end
   end
+
+  desc "Seed dummy pages"
+  task idp_seed_dummy_pages: :environment do
+    require "faker"
+
+    Folio::Site.find_each do |site|
+      10.times do |i|
+        title = Faker::Book.title
+
+        while Folio::Page.exists?(title:, site:)
+          title = Faker::Book.title
+        end
+
+        page = Folio::Page.create!(title:, published: true, site:)
+      end
+    end
+  end
 end

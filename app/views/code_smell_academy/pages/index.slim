@@ -1,0 +1,8 @@
+.container-fluid.c-rich-text
+  h1 = Folio::Page.model_name.human(count: 2)
+
+  ul
+    - @pages.each do |page|
+      li
+        a href=url_for(page)
+          = page.title
