@@ -25,4 +25,14 @@ class CodeSmellAcademy::PagesControllerTest < Folio::BaseControllerTest
       assert_select("h1", "test page")
     end
   end
+
+  test "index" do
+    get pages_path(locale: @site.locale)
+    assert_response :ok
+  end
+
+  test "index - search" do
+    get pages_path(locale: @site.locale, params: { q: "test" })
+    assert_response :ok
+  end
 end

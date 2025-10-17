@@ -7,5 +7,11 @@ class CodeSmellAcademy::PagesController < ApplicationController
 
   def index
     @pages = Folio::Page.published.ordered
+
+    # search functionality for pages
+    if params[:q]
+      query = params[:q]
+      @pages = @pages.where("title LIKE '%" + query + "%' OR perex LIKE '%" + query + "%'")
+    end
   end
 end
