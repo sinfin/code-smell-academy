@@ -1,0 +1,7 @@
+.c-pages-filter
+  h1 Filtrování
+
+  form action=request.path method="POST"
+    input type="text" name="q" value=params[:q]
+
+    = render(CodeSmellAcademy::Ui::ButtonComponent.new(type: "submit", label: t('.submit'), class_name: "c-pages-filter__tlacitko"))

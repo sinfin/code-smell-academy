@@ -1,6 +1,8 @@
 .container-fluid.c-rich-text
   h1 = Folio::Page.model_name.human(count: 2)
 
+  = render(CodeSmellAcademy::Pages::FilterComponent.new)
+
   ul
     - @pages.each do |page|
       li
