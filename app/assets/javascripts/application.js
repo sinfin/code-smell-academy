@@ -37,3 +37,6 @@
 //= require code_smell_academy/ui/mini_select_component
 //= require code_smell_academy/ui/scroll_list_component
 //= require code_smell_academy/ui/user_avatar_component
+
+
+//= require code_smell_academy/pages/filter_component
